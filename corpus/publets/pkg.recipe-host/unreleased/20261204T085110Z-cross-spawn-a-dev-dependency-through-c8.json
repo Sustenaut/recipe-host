@@ -1,0 +1,4 @@
+{
+  "category": "security",
+  "change": "cross-spawn, a dev dependency through c8, moves from 7.0.6 to 7.1.2, for GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh; it is not in what the action ships"
+}
