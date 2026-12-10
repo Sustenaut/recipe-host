@@ -1,0 +1,4 @@
+{
+  "category": "changed",
+  "change": "The page loads alpinejs and @alpinejs/anchor 3.17.6 and marked 18.4.1 from the CDN, with their new integrity hashes"
+}
