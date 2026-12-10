@@ -1,0 +1,4 @@
+{
+  "category": "security",
+  "change": "The page loads alpinejs and @alpinejs/anchor 3.17.6 and marked 18.4.1 from the CDN, with their new integrity hashes; the minimatch override moves to 11.0.10 for GHSA-3924-r96c-gp9w"
+}
