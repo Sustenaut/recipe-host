@@ -1,0 +1,4 @@
+{
+  "category": "internal",
+  "change": "Move the minimatch override to 11.0.10 for GHSA-3924-r96c-gp9w; minimatch comes only through dev dependencies"
+}
