@@ -21,7 +21,7 @@ jobs:
   # each event, each pubrules' own reusable workflow at the same commit,
   # and `passed` (ci / passed), the check a ruleset requires.
   ci:
-    uses: Sustenaut/pubrules/.github/workflows/node-ci.yml@a665f4e81f5b0b7aee76764b50b32a485fecdaa9 # v0.54.2
+    uses: Sustenaut/pubrules/.github/workflows/node-ci.yml@ffe7e38c86e3b8cc329edc810edc4536629c28d6 # v0.58.1
     with:
       plan: |
         {
