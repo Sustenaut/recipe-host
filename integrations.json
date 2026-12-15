@@ -2,6 +2,13 @@
   "version": 2,
   "uses": [
     {
+      "plugin": "bitwarden.secrets",
+      "paths": [
+        "pubrules.json"
+      ],
+      "mode": "required"
+    },
+    {
       "plugin": "cloudflare.dns",
       "paths": [
         "action.yml"
