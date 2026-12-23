@@ -23,5 +23,11 @@
       "app/style.css"
     ]
   },
-  "key": "pub:sha2-256:xytkvt7dua7tvt6vydqu22rlr53vttuxh77sholft4p7sx4qrqjq"
+  "key": "pub:sha2-256:xytkvt7dua7tvt6vydqu22rlr53vttuxh77sholft4p7sx4qrqjq",
+  "keys": {
+    "schryer": [
+      "pub:sha2-256:xytkvt7dua7tvt6vydqu22rlr53vttuxh77sholft4p7sx4qrqjq",
+      "pub:sha2-384:4pgd2dym2jukm6gw7zhbwqjfer5bgkdl2yjfnmoo5phtcsy2vltomnxmwqmpiorzrhn4ncu6ofww6"
+    ]
+  }
 }
