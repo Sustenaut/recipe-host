@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "recipe-host 0.2.2 is released as v0.2.2 from commit 6a4170e234c1742ad955a614ba14cf8456dd3722.",
+      "content": "recipe-host 0.3.0 is released as v0.3.0 from commit 8a155c46191a777b344ae70b9ea7a64531d93836.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "recipe-host",
-            "0.2.2",
+            "0.3.0",
             "",
             "",
-            "v0.2.2",
-            "6a4170e234c1742ad955a614ba14cf8456dd3722"
+            "v0.3.0",
+            "8a155c46191a777b344ae70b9ea7a64531d93836"
           ]
         ]
       },
-      "scope": "the published release v0.2.2 of recipe-host",
+      "scope": "the published release v0.3.0 of recipe-host",
       "sources": [
         {
           "ref": "recipe-host",
-          "revision": "6a4170e234c1742ad955a614ba14cf8456dd3722"
+          "revision": "8a155c46191a777b344ae70b9ea7a64531d93836"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "recipe-host 0.2.2 was released on 2026-10-28 from commit 6a4170e234c1742ad955a614ba14cf8456dd3722 with these changes.",
+      "content": "recipe-host 0.3.0 was released on 2026-12-25 from commit 8a155c46191a777b344ae70b9ea7a64531d93836 with these changes.",
       "data": {
         "columns": [
           {
@@ -57,24 +57,166 @@
         ],
         "rows": [
           [
-            "fixed",
-            "The Reload button now reloads the whole page when a newer publish changed the page itself (a new engine or settings, such as login), and says so when the newer page is still being published, instead of doing nothing."
+            "added",
+            "The site page carries Open Graph tags (title, description, url and a 1200×630 image), so a link shared on LinkedIn, Slack and the like shows a preview card. The image is the recipe-host logo (app/social.png) unless recipe-host.yml names its own with image."
+          ],
+          [
+            "internal",
+            "The repository moved to the Sustenaut organization: the engine's jsDelivr address, links and package metadata name Sustenaut/recipe-host"
+          ],
+          [
+            "changed",
+            "The page takes Sustenaut's design tokens and fonts from Sustenaut/theme v0.1.0 (tokens.css and fonts.css on jsDelivr, with their integrity), in place of its own copy of the palette and the two Fontsource stylesheets; style.css uses the theme's names (--color-surface, --shadow-panel, …). The fonts now load Latin and Latin Extended only, and Nunito Sans without its optical-size axis"
+          ],
+          [
+            "internal",
+            "The tests are Gherkin scenarios, run by cucumber-js (and c8 for coverage); no change to the package itself"
+          ],
+          [
+            "internal",
+            "pubkit is now pubrules: the repository runs on pubrules 0.43.0 (pubrules.json, ./pubrules, the managed workflows and test pins)"
+          ],
+          [
+            "internal",
+            "The suite's scenarios are Given/When/Then on pubtest's steps"
+          ],
+          [
+            "security",
+            "cross-spawn, a dev dependency through c8, moves from 7.0.6 to 7.1.2, for GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh; it is not in what the action ships"
+          ],
+          [
+            "changed",
+            "The page loads alpinejs and @alpinejs/anchor 3.17.6 and marked 18.4.1 from the CDN, with their new integrity hashes"
+          ],
+          [
+            "internal",
+            "Move the minimatch override to 11.0.10 for GHSA-3924-r96c-gp9w; minimatch comes only through dev dependencies"
+          ],
+          [
+            "internal",
+            "Move GitHub Actions to their latest releases"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "changed",
+            "The page loads marked 18.4.2 from the CDN, with its new integrity hash"
+          ],
+          [
+            "security",
+            "Raise locked dependencies to the fleet's advisory floors"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
+          ],
+          [
+            "changed",
+            "The page loads marked 18.4.4 from the CDN, with its new integrity hash"
+          ],
+          [
+            "internal",
+            "Update npm packages within their ranges"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.2.2 of recipe-host",
+      "scope": "the published release v0.3.0 of recipe-host",
       "sources": [
         {
           "ref": "recipe-host",
-          "revision": "6a4170e234c1742ad955a614ba14cf8456dd3722"
+          "revision": "8a155c46191a777b344ae70b9ea7a64531d93836"
+        }
+      ]
+    },
+    "security": {
+      "class": "archival",
+      "content": "recipe-host 0.3.0 passed these security checks before release on 2026-12-25.",
+      "data": {
+        "columns": [
+          {
+            "name": "kind"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "command"
+          },
+          {
+            "name": "tool"
+          },
+          {
+            "name": "result"
+          }
+        ],
+        "rows": [
+          [
+            "approval",
+            "approved_by",
+            "",
+            "",
+            "schryer"
+          ],
+          [
+            "approval",
+            "approval",
+            "",
+            "",
+            "https://github.com/Sustenaut/release-controlplane/actions/runs/51795444598"
+          ],
+          [
+            "approval",
+            "approved_plan",
+            "",
+            "",
+            "61fe3d52bbcf0333e46bf6335b9504317c27f5f8edb4c0c13cea72c5cc48846a"
+          ],
+          [
+            "approval",
+            "approved_sha",
+            "",
+            "",
+            "8a155c46191a777b344ae70b9ea7a64531d93836"
+          ],
+          [
+            "approval",
+            "cut_sha",
+            "",
+            "",
+            "8a155c46191a777b344ae70b9ea7a64531d93836"
+          ]
+        ]
+      },
+      "depends": [
+        "#identity"
+      ],
+      "scope": "the published release v0.3.0 of recipe-host",
+      "sources": [
+        {
+          "ref": "recipe-host",
+          "revision": "8a155c46191a777b344ae70b9ea7a64531d93836"
         }
       ]
     }
   },
-  "created": "2026-10-28T00:00:00Z",
+  "created": "2026-12-25T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
@@ -89,6 +231,14 @@
       "items": [
         {
           "ref": "#release"
+        }
+      ]
+    },
+    {
+      "heading": "Security",
+      "items": [
+        {
+          "ref": "#security"
         }
       ]
     }
