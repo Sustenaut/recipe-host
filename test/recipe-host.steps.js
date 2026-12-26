@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { BeforeAll, Given, Then, When } from '@cucumber/cucumber';
 import { buildSite, cardData, typstPath } from '../lib/build.js';
-import { ASSETS, INTEGRITY, pageHtml, sri } from '../lib/page.js';
+import { ASSETS, pageHtml, sri } from '../lib/page.js';
+import { libraryProblems } from './libraries.js';
 import { linkRecipe } from '../lib/link.js';
 import { parseIngredientLine, parseRecipe, plainText, slugify, splitSections } from '../lib/parse.js';
 import { buildIndex, loadRepo } from '../lib/repo.js';
@@ -124,14 +125,12 @@ When('I ask whether its page names the integrity of {string} as the file is', as
 });
 
 When('I hash each library the page loads, as node_modules has it', async function () {
-  await this.attempt(() => Object.entries(ASSETS).flatMap(([key, [name, version, file]]) => {
-    const installed = JSON.parse(fs.readFileSync(new URL(`node_modules/${name}/package.json`, REPO), 'utf8')).version;
-    const hash = sri(fs.readFileSync(new URL(`node_modules/${name}/${file}`, REPO)));
-    return [
-      ...(installed === version ? [] : [`ASSETS.${key} pins ${name}@${version} but package.json installs ${installed}`]),
-      ...(INTEGRITY[key] === hash ? [] : [`INTEGRITY.${key} must be '${hash}', the hash of ${name}@${version}/${file}`]),
-    ];
-  }));
+  await this.attempt(() => libraryProblems());
+});
+
+When('I hash each library the page loads, with lib\\/page.js still naming {string} at {string}', async function (key, version) {
+  const [name, , file] = ASSETS[key];
+  await this.attempt(() => libraryProblems({ [key]: [name, version, file] })[0].split(' installs ')[0]);
 });
 
 Given('the site built from {string} into {string}, without cards', function (root, out) {
