@@ -376,6 +376,10 @@ Feature: Building a recipe site: parsing recipes and ingredients, the index, car
     When I hash each library the page loads, as node_modules has it
     Then the result is "[]"
 
+  Scenario: A library the lock moved and lib/page.js did not is named
+    When I hash each library the page loads, with lib/page.js still naming "marked" at "1.0.0"
+    Then the result is "ASSETS.marked in lib/page.js names marked@1.0.0, but package-lock.json"
+
   Scenario: Every script and stylesheet on the page names its integrity
     Given the site settings:
       """

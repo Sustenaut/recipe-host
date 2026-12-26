@@ -19,6 +19,7 @@ import { pageHtml, sri } from '../lib/page.js';
 import { loadConfig } from '../lib/repo.js';
 import { LOCAL_PAGE, serve } from '../lib/serve.js';
 import { MOCK_ACCOUNTS, mockLogin, mockPageSettings } from '../lib/mock-login.js';
+import { libraryProblems } from './libraries.js';
 import { v8ToLcov } from './v8-lcov.js';
 
 const FIXTURE = new URL('./fixtures/repo', import.meta.url).pathname;
@@ -33,6 +34,10 @@ const errors = [];
 const loads = [];
 
 BeforeAll(async function () {
+  // The browser refuses a library whose hash differs, and every scenario then waits its
+  // full time for a page that never starts: name it and stop before the first.
+  const problems = libraryProblems();
+  if (problems.length) throw new Error(problems.join('\n'));
   out = fs.mkdtempSync(path.join(os.tmpdir(), 'recipe-host-site-'));
   const repo = buildSite(FIXTURE, out, { cards: false, page: LOCAL_PAGE, log: () => {} });
   if (repo.errors.length) throw new Error(`the fixture does not build: ${repo.errors.join('; ')}`);
@@ -56,13 +61,17 @@ BeforeAll(async function () {
 });
 
 AfterAll(async function () {
+  if (page) await writeCoverage();
+  await browser?.close();
+  server?.close();
+});
+
+async function writeCoverage() {
   loads.push(...await page.coverage.stopJSCoverage());
   const app = loads.filter((e) => e.url.endsWith('/engine/app/app.js'));
   fs.mkdirSync('coverage', { recursive: true });
   fs.writeFileSync('coverage/browser.lcov.info', v8ToLcov(app, 'app/app.js'));
-  await browser?.close();
-  server?.close();
-});
+}
 
 // Each scenario reads the site at `this.site`, and may say which errors the
 // browser logs in it are expected; those are dropped when it ends.
