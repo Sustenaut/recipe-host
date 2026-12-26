@@ -8,3 +8,6 @@ coverage/
 
 # The local environment, a directory or a link (pubrel prepare links it into its worktree).
 .venv
+
+# Python's coverage, run by hand.
+.coverage
