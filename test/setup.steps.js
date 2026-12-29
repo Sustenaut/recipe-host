@@ -25,8 +25,10 @@ function workflowProblems(workflows, action) {
   return workflows.flatMap(uses).flatMap((step) => {
     const unknown = Object.keys(step.with).filter((name) => !(name in action.inputs))
       .map((name) => `the action has no input ${name}`);
-    const asked = ['check', 'publish', 'request'].filter((command) => new RegExp(`\\b${command}\\b`).test(step.with.command));
-    return [...unknown, ...asked.filter((command) => !commands.includes(command)).map((command) => `the action has no command ${command}`)];
+    const asked = ['check', 'publish', 'request'].filter((command) => new RegExp(`\\b${command}\\b`).test(step.with.command ?? ''));
+    const missing = Object.entries(action.inputs).filter(([name, input]) => input.required && !(name in step.with))
+      .map(([name]) => `the action requires the input ${name}`);
+    return [...unknown, ...missing, ...asked.filter((command) => !commands.includes(command)).map((command) => `the action has no command ${command}`)];
   });
 }
 
@@ -59,9 +61,11 @@ When('I upgrade the repository {string} from the release {string}', async functi
     const workflows = ['recipes.yml', 'requests.yml'].map((name) => readYaml(path.join(RELEASES, release, name)));
     const config = loadConfig(root);
     // A setting recipe-host no longer reads would be dropped without a word.
-    const unread = Object.keys(readYaml(path.join(root, 'recipe-host.yml')))
-      .filter((key) => config[key] === undefined || config[key] === null)
-      .map((key) => `recipe-host.yml: ${key} is no longer read`);
+    const written = readYaml(path.join(root, 'recipe-host.yml'));
+    const keys = [...Object.keys(written).map((key) => [key, config[key]]),
+      ...Object.keys(written.login ?? {}).map((key) => [`login.${key}`, config.login?.[key]])];
+    const unread = keys.filter(([, read]) => read === undefined || read === null)
+      .map(([key]) => `recipe-host.yml: ${key} is no longer read`);
     return {
       errors: loadRepo(root).errors,
       settings: [...checkConfig(config), ...unread],

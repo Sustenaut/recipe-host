@@ -150,6 +150,10 @@ repository's `site` branch instead, and its buttons open requests there.
    Edit* on that account. Both hosts get the same page, so either can serve
    the site while the other is down.
 
+To move a repository to a newer release, change the tag in both workflows.
+From a release before v0.3.0, also change `schryer/recipe-host` to
+`Sustenaut/recipe-host`: GitHub Actions does not follow a moved repository.
+
 Pull requests opened by the request workflow use the workflow's own token,
 and GitHub does not run other workflows for those, so the request workflow
 checks the change itself before it opens the pull request.
