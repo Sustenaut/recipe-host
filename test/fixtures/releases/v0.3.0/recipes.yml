@@ -1,0 +1,26 @@
+name: Recipes
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recipes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Sustenaut/recipe-host@v0.1.0
+        with:
+          command: ${{ github.event_name == 'pull_request' && 'check' || 'publish' }}
+          # Optional: copy index.html to your own web server.
+          deploy-key: ${{ secrets.RECIPES_DEPLOY_KEY }}
+          deploy-target: deploy@example.org:./
+          # Optional: deploy it to Cloudflare Pages too, with your own
+          # token (Cloudflare Pages: Edit only) and account.
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_GITHUB_API_TOKEN }}
+          cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          cloudflare-project: recipes

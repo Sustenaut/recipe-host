@@ -1,0 +1,21 @@
+name: Recipes
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recipes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: schryer/recipe-host@v0.1.0
+        with:
+          command: ${{ github.event_name == 'pull_request' && 'check' || 'publish' }}
+          # Optional: copy index.html to your own web server.
+          deploy-key: ${{ secrets.RECIPES_DEPLOY_KEY }}
+          deploy-target: deploy@example.org:./
