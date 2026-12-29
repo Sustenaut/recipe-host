@@ -1,7 +1,7 @@
 {
   "default": {
     "paths": ["test/features/*.feature"],
-    "import": ["test/features/support.js", "test/mock-login.steps.js", "test/recipe-host.steps.js"]
+    "import": ["test/features/support.js", "test/mock-login.steps.js", "test/recipe-host.steps.js", "test/setup.steps.js"]
   },
   "browser": {
     "paths": ["test/browser-features/*.feature"],
