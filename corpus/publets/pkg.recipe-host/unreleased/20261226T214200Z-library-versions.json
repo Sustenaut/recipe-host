@@ -1,4 +1,0 @@
-{
-  "category": "internal",
-  "change": "The browser tests stop at once, naming the library, when lib/page.js and package-lock.json differ on its version or hash"
-}
