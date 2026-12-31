@@ -3,8 +3,8 @@
   "corpus": {
     "domain": "pub:sha2-256:zl5qctwgfxjcjkpng6fez64e6bt3ptdfimypu7bpcntsl2m2y5sa",
     "generation": {
-      "cid": "pub:sha2-256:pxda65n5chrn4tqnga4ujwlhi4krgqtrlk7ci5lzjbzqx4fcacwa",
-      "index": 7
+      "cid": "pub:sha2-256:fsfsbykbacz6vopew25oabfr2x6yoa27bh5yay4lflvflvrzrtia",
+      "index": 8
     },
     "imports": {},
     "key": "pub:sha2-384:4pgd2dym2jukm6gw7zhbwqjfer5bgkdl2yjfnmoo5phtcsy2vltomnxmwqmpiorzrhn4ncu6ofww6",
@@ -18,9 +18,9 @@
     ]
   },
   "publets": [
-    {"slug": "pkg.recipe-host", "kind": "doc", "tag": "PKG-RECHOS-10-2026", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:naskhwbibp47uihs4rfo76cco73o6n6roojxktkrgztbs2vpr5omd2hrj5ap23tkboeuc4mbmmp7u", "genesis": "pub:sha2-256:rowptdasrjk6dqsruouyagksq6luam3ymzgawsp7t3hmfv32oxkq", "deps": ["pkg.recipe-host#identity", "pkg.recipe-host#release", "pkg.recipe-host#security"]},
-    {"slug": "pkg.recipe-host#identity", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:t7hjklvdayojam7zt46rikdxv4fs5gsh7jyc3l2l2devlcn3i22frxut2nf6m5wi26h2fpracpdqa", "genesis": "pub:sha2-256:v4wjoxb5wqjdgpqmtxekvanorlub24kkdxzp3epq4ufybbn57tdq", "deps": []},
-    {"slug": "pkg.recipe-host#release", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:e2ndcbvwxiu65d37vusl2scmot2trgcmshfslnvllllzr2ap6qccuay4sev3jw6gtz2dtcwtzzr5c", "genesis": "pub:sha2-256:d43k5w7salsnl6p572vf7rnik3x26avz67dey3twthvsb2n7vqea", "deps": ["pkg.recipe-host#identity"]},
-    {"slug": "pkg.recipe-host#security", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:ujuiz2edwi2lnxegelt2pdwb5jyhbzzoxmddu3iq5uqr3tjowujqrplzg5yqidony7slz4zi5b4bm", "genesis": "pub:sha2-384:6a64udnw6kn2j6foqaa7pl67vjtifg32on7at3r6lqx7bd4ziylcmjhfl3fyhl4ldpllhrgxjigl4", "deps": ["pkg.recipe-host#identity"]}
+    {"slug": "pkg.recipe-host", "kind": "doc", "tag": "PKG-RECHOS-10-2026", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:iosai3kzslxlyauwawthm3374qel52deb2yxoanv2wagpiglhfrsf2zjs7jqjgohzphvamhtgd4fi", "genesis": "pub:sha2-256:rowptdasrjk6dqsruouyagksq6luam3ymzgawsp7t3hmfv32oxkq", "deps": ["pkg.recipe-host#identity", "pkg.recipe-host#release", "pkg.recipe-host#security"]},
+    {"slug": "pkg.recipe-host#identity", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:f2reqjp54geit7ap367obshfwpbcdb4t2ecadnzsmgj2ts4fuubhocqni4xku6znb6cpe5lovpdww", "genesis": "pub:sha2-256:v4wjoxb5wqjdgpqmtxekvanorlub24kkdxzp3epq4ufybbn57tdq", "deps": []},
+    {"slug": "pkg.recipe-host#release", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:wkax2fncau6vtm4a7f3o2qgec33psuslf4njtdetk4ldusacn3fa77tddqamb6k76ylszquv2kywq", "genesis": "pub:sha2-256:d43k5w7salsnl6p572vf7rnik3x26avz67dey3twthvsb2n7vqea", "deps": ["pkg.recipe-host#identity"]},
+    {"slug": "pkg.recipe-host#security", "kind": "claim", "source": "publets/pkg.recipe-host", "cid": "pub:sha2-384:vyvm2cecdfunapnx3ylyjhkbdyk4hqyqsgdggltvva3iq3fjl2cblm4bzwet7b35e4tic7a72qbl4", "genesis": "pub:sha2-384:6a64udnw6kn2j6foqaa7pl67vjtifg32on7at3r6lqx7bd4ziylcmjhfl3fyhl4ldpllhrgxjigl4", "deps": ["pkg.recipe-host#identity"]}
   ]
 }
