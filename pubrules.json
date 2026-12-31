@@ -7,7 +7,7 @@
       "sonar-args": "-Dsonar.tests=test -Dsonar.exclusions=test/**"
     },
     "release": {
-      "pubrel": "0.11.3"
+      "pubrel": "0.11.4"
     }
   },
   "protect": {
