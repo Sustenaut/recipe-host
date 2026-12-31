@@ -2,7 +2,7 @@
   "claims": {
     "identity": {
       "class": "archival",
-      "content": "recipe-host 0.3.1 is released as v0.3.1 from commit 30e02fccba1a2d5ae667fb3ab54f37c61e172202.",
+      "content": "recipe-host 0.3.2 is released as v0.3.2 from commit 3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9.",
       "data": {
         "columns": [
           {
@@ -27,25 +27,25 @@
         "rows": [
           [
             "recipe-host",
-            "0.3.1",
+            "0.3.2",
             "",
             "",
-            "v0.3.1",
-            "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+            "v0.3.2",
+            "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
           ]
         ]
       },
-      "scope": "the published release v0.3.1 of recipe-host",
+      "scope": "the published release v0.3.2 of recipe-host",
       "sources": [
         {
           "ref": "recipe-host",
-          "revision": "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+          "revision": "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
         }
       ]
     },
     "release": {
       "class": "archival",
-      "content": "recipe-host 0.3.1 was released on 2026-12-30 from commit 30e02fccba1a2d5ae667fb3ab54f37c61e172202 with these changes.",
+      "content": "recipe-host 0.3.2 was released on 2026-12-31 from commit 3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9 with these changes.",
       "data": {
         "columns": [
           {
@@ -57,33 +57,25 @@
         ],
         "rows": [
           [
-            "internal",
-            "Update npm packages within their ranges"
-          ],
-          [
-            "internal",
-            "The browser tests stop at once, naming the library, when lib/page.js and package-lock.json differ on its version or hash"
-          ],
-          [
             "security",
-            "Raise locked dependencies to the fleet's advisory floors"
+            "Move glob, used by the coverage tool, to 15.0.17, past its advisories"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.3.1 of recipe-host",
+      "scope": "the published release v0.3.2 of recipe-host",
       "sources": [
         {
           "ref": "recipe-host",
-          "revision": "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+          "revision": "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
         }
       ]
     },
     "security": {
       "class": "archival",
-      "content": "recipe-host 0.3.1 passed these security checks before release on 2026-12-30.",
+      "content": "recipe-host 0.3.2 passed these security checks before release on 2026-12-31.",
       "data": {
         "columns": [
           {
@@ -115,44 +107,44 @@
             "approval",
             "",
             "",
-            "https://github.com/Sustenaut/release-controlplane/actions/runs/52712953197"
+            "https://github.com/Sustenaut/release-controlplane/actions/runs/52918819943"
           ],
           [
             "approval",
             "approved_plan",
             "",
             "",
-            "92bdddb51c1660c596418ce60cea0fe62eb4b15b9a8fa14b0a55474a4ef6aa48"
+            "777305d7c55fefbae5ac4b2d8e84c5baab7e6ffb8ba69419bd00e059b72a15ae"
           ],
           [
             "approval",
             "approved_sha",
             "",
             "",
-            "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+            "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
           ],
           [
             "approval",
             "cut_sha",
             "",
             "",
-            "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+            "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
           ]
         ]
       },
       "depends": [
         "#identity"
       ],
-      "scope": "the published release v0.3.1 of recipe-host",
+      "scope": "the published release v0.3.2 of recipe-host",
       "sources": [
         {
           "ref": "recipe-host",
-          "revision": "30e02fccba1a2d5ae667fb3ab54f37c61e172202"
+          "revision": "3c6f71af003dd597fe44a42ad5c6c1da3d2b40d9"
         }
       ]
     }
   },
-  "created": "2026-12-30T00:00:00Z",
+  "created": "2026-12-31T00:00:00Z",
   "sections": [
     {
       "heading": "Identity",
